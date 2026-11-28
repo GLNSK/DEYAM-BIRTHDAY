@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+/* Tailwind v4: custom colors and fonts live in @theme (no tailwind.config.js needed) */
+@theme {
+  --color-baby-pink: #ffd6e7;
+  --color-soft-lavender: #e8dfff;
+  --color-cream: #fff8ef;
+  --color-peach: #ffcba4;
+  --color-light-rose: #f6afc6;
+  --color-berry: #d63f7f;
+  --color-berry-light: #e8639a;
+
+  --font-pacifico: 'Pacifico', cursive;
+  --font-quicksand: 'Quicksand', sans-serif;
+  --font-poppins: 'Poppins', sans-serif;
+  --font-caveat: 'Caveat', cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Quicksand', sans-serif;
+    color: #374151;
+    background: linear-gradient(135deg, #ffd6e7 0%, #e8dfff 50%, #fff8ef 100%) fixed;
+  }
+
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 214, 231, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: #f6afc6;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e8639a;
+}
+
+/* Paper look for opened letters */
+.letter-paper {
+  background: linear-gradient(135deg, #fff8ef 0%, #fffbf5 100%);
+  border: 2px dashed #ffd6e7;
+}
+
+/* Hides the back of a card while it is flipped */
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Candle flame flicker (cake section) */
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(-2deg);
+  }
+  50% {
+    transform: scale(0.9, 1.12) rotate(2deg);
+  }
+}
+
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 0.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flame {
+    animation: none;
+  }
+}
